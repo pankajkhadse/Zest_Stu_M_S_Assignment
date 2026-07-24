@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-
+Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
 var builder = WebApplication.CreateBuilder(args);
 
 // ============================================
@@ -109,7 +109,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-
+Console.WriteLine($"Environment: {builder.Environment.EnvironmentName}");
 var app = builder.Build();
 
 // ============================================
