@@ -21,7 +21,7 @@ namespace Authentication.Models.Request
         [MaxLength(100, ErrorMessage = "Course cannot exceed 100 characters")]
         public string Course { get; set; } = string.Empty;
 
-        // ✅ Keep as string for input, will be converted to Guid
-        public string? UserId { get; set; }
+        //// ✅ Keep as string for input, will be converted to Guid
+        //public string? UserId { get; set; }
     }
 }

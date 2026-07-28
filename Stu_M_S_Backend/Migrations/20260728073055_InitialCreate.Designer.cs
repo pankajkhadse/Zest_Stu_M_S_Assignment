@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Authentication.Migrations
+namespace Stu_M_S_Backend.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260723105835_updating-studenttable")]
-    partial class updatingstudenttable
+    [Migration("20260728073055_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

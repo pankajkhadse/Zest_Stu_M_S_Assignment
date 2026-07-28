@@ -1,11 +1,12 @@
 ﻿using Authentication.Data;
+using Authentication.Middleware;
 using Authentication.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
+
 var builder = WebApplication.CreateBuilder(args);
 
 // ============================================
@@ -16,7 +17,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins("http://localhost:5173", "https://StudentManagementDotNetCore.netlify.app")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -109,8 +110,15 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-Console.WriteLine($"Environment: {builder.Environment.EnvironmentName}");
+
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MyDbContext>();
+    db.Database.Migrate();
+}
+//app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<CustomAuthorizationMiddleware>();
 
 // ============================================
 // 6. CONFIGURE PIPELINE
@@ -120,12 +128,15 @@ var app = builder.Build();
 // Development
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+app.UseDeveloperExceptionPage();
 }
-
+app.Logger.LogInformation(
+    "Environment: {Environment}",
+    app.Environment.EnvironmentName);
+app.UseSwagger();
+app.UseSwaggerUI();
 // ❌ Comment out HTTPS redirection for development
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 
 
 
