@@ -24,7 +24,6 @@ coverage/
 # VS Code
 #####################################
 
-.vscode/*
 !.vscode/extensions.json
 
 #####################################
@@ -48,8 +47,6 @@ Thumbs.db
 # Environment Files
 #####################################
 
-.env
-.env.local
 .env.development.local
 .env.production.local
 
@@ -65,3 +62,4 @@ publish/
 
 # Keep the solution file
 #!Authentication.sln
+config.bat

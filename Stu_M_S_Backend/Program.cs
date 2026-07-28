@@ -17,7 +17,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "https://StudentManagementDotNetCore.netlify.app")
+        policy.WithOrigins("http://localhost:5173", "https://studentmanagementdotnetcore.netlify.app") 
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

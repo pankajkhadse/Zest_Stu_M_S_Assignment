@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'https://localhost:7295',
+        target: 'http://studentmanagementproj.runasp.net',
         changeOrigin: true,
         secure: false, // ✅ Allow self-signed certificate
         rewrite: (path) => path,
